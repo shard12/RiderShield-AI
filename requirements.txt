@@ -1,0 +1,5 @@
+
+ultralytics==8.4.218
+opencv-python==5.1.0.95
+supervision==0.32.2
+trackers==2.7.0
