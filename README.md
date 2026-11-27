@@ -37,65 +37,32 @@ The project explores how deep learning and video analytics can support automated
 
 ## System Architecture
 
-The system follows a modular video analytics architecture with four main stages: input acquisition, AI inference, object tracking and output generation.
+The system follows a modular video analytics architecture with five main stages: input acquisition, video processing, AI detection, object tracking and output generation.
 
 ### Architecture Diagram
 
 ```mermaid
-flowchart TB
-    subgraph INPUT["01  INPUT"]
-        A["Traffic Video (.mp4)"]
-        B["Webcam"]
-    end
+flowchart LR
+    A["VIDEO INPUT<br/>Traffic Video / Webcam"] 
+    B["VIDEO PROCESSING<br/>OpenCV · Frame Extraction"]
+    C["AI DETECTION<br/>YOLOv8 · PyTorch"]
+    D["OBJECT TRACKING<br/>Supervision · ByteTrack"]
+    E["OUTPUT & ANALYTICS<br/>Annotations · Statistics"]
+    F["RESULTS<br/>Annotated MP4 · CSV Report"]
 
-    subgraph VISION["02  VIDEO PROCESSING"]
-        C["OpenCV Video Capture"]
-        D["Frame Extraction"]
-    end
+    A --> B --> C --> D --> E --> F
 
-    subgraph AI["03  AI DETECTION"]
-        E["YOLOv8 Model"]
-        F["Detection Filtering"]
-        G["Helmet Classification"]
-    end
+    classDef input fill:#1d4ed8,color:#fff,stroke:#60a5fa,stroke-width:2px
+    classDef vision fill:#334155,color:#fff,stroke:#94a3b8,stroke-width:2px
+    classDef ai fill:#6d28d9,color:#fff,stroke:#a78bfa,stroke-width:2px
+    classDef tracking fill:#047857,color:#fff,stroke:#34d399,stroke-width:2px
+    classDef output fill:#92400e,color:#fff,stroke:#fbbf24,stroke-width:2px
 
-    subgraph TRACK["04  OBJECT TRACKING"]
-        H["Supervision"]
-        I["ByteTrack"]
-        J["Tracking IDs"]
-    end
-
-    subgraph OUTPUT["05  OUTPUT & ANALYTICS"]
-        K["Frame Annotation"]
-        L["Detection Statistics"]
-        M["Annotated MP4"]
-        N["CSV Report"]
-    end
-
-    A --> C
-    B --> C
-    C --> D
-    D --> E
-    E --> F
-    F --> G
-    G --> H
-    H --> I
-    I --> J
-    J --> K
-    J --> L
-    K --> M
-    L --> M
-    J --> N
-
-    classDef input fill:#1d4ed8,color:#fff,stroke:#60a5fa
-    classDef ai fill:#6d28d9,color:#fff,stroke:#a78bfa
-    classDef track fill:#047857,color:#fff,stroke:#34d399
-    classDef output fill:#92400e,color:#fff,stroke:#fbbf24
-
-    class A,B input
-    class E,F,G ai
-    class H,I,J track
-    class K,L,M,N output
+    class A input
+    class B vision
+    class C ai
+    class D tracking
+    class E,F output
 ```
 
 ### Component Responsibilities
@@ -421,7 +388,6 @@ Interested in building practical intelligent systems using deep learning, machin
 
 A project license has not yet been selected. Licensing terms will be added before formal open-source distribution.
 
----
 
 <p align="center">
   <strong>RiderShield AI</strong>
